@@ -3,155 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <title>PlayBNB Presale</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
-
     body {
       margin: 0;
-      background: linear-gradient(135deg, #0b0f1a, #12182b);
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
       color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       min-height: 100vh;
     }
 
-    header {
-      padding: 24px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .connect-btn {
-      background: linear-gradient(90deg, #f5c15b, #ffdd88);
-      color: #000;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .hero {
-      text-align: center;
-      margin-top: 60px;
-    }
-
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      opacity: 0.7;
-      font-size: 18px;
-    }
-
-    .presale-box {
-      max-width: 420px;
-      margin: 60px auto;
-      background: #161c33;
-      border-radius: 16px;
+    .card {
+      width: 360px;
+      background: linear-gradient(180deg, #020617, #0b1225);
+      border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-    }
-
-    .presale-box h2 {
-      margin-top: 0;
-      margin-bottom: 16px;
-    }
-
-    .row {
-      margin-bottom: 14px;
-    }
-
-    .row label {
-      display: block;
-      font-size: 13px;
-      opacity: 0.7;
-      margin-bottom: 6px;
-    }
-
-    .row input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: none;
-      background: #0f1325;
-      color: #fff;
-      font-size: 16px;
-    }
-
-    .info {
-      font-size: 13px;
-      opacity: 0.7;
-      margin-top: 8px;
-    }
-
-    .buy-btn {
-      margin-top: 20px;
-      width: 100%;
-      background: linear-gradient(90deg, #f5c15b, #ffdd88);
-      color: #000;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .fade-in {
-      animation: fadeIn 1.2s ease;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      animation: fadeIn 0.8s ease-out;
     }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 6px;
+      font-size: 28px;
+      color: #38bdf8;
+    }
+
+    .sub {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #cbd5f5;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #020617;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    .rate {
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 10px 0 18px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #020617;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 18px;
+    }
   </style>
 </head>
+
 <body>
-
-  <header>
-    <div class="logo">PlayBNB</div>
-    <button class="connect-btn">Connect Wallet</button>
-  </header>
-
-  <section class="hero fade-in">
+  <div class="card">
     <h1>PlayBNB Presale</h1>
-    <p>Buy PlayBNB (PBNB) with BNB</p>
-  </section>
-
-  <div class="presale-box fade-in">
-    <h2>Presale</h2>
+    <div class="sub">Buy PlayBNB (PBNB) before launch</div>
 
     <div class="row">
-      <label>BNB Amount</label>
-      <input type="number" placeholder="0.0" />
+      <label>BNB Amount (max 1 BNB)</label>
+      <input id="bnbInput" type="number" min="0" step="0.01" placeholder="0.0" />
     </div>
 
     <div class="row">
-      <label>You Receive (PBNB)</label>
-      <input type="number" placeholder="0.0" disabled />
+      <label>PBNB You Will Receive</label>
+      <input id="pbnInput" type="text" placeholder="0.0" readonly />
     </div>
 
-    <div class="info">1 BNB = 89,000,000 PBNB</div>
-    <div class="info">Max Buy: 1 BNB per wallet</div>
+    <div class="rate">
+      1 BNB = 89,000,000 PBNB
+    </div>
 
-    <button class="buy-btn">Buy PBNB</button>
+    <button id="connectBtn">Connect Wallet</button>
+
+    <div class="footer">
+      Powered by PlayBNB
+    </div>
   </div>
 
+  <script>
+    const bnbInput = document.getElementById("bnbInput");
+    const pbnInput = document.getElementById("pbnInput");
+    const connectBtn = document.getElementById("connectBtn");
+
+    const RATE = 89000000; // 1 BNB = 89,000,000 PBNB
+    const MAX_BNB = 1;
+
+    // Auto calculate token amount
+    bnbInput.addEventListener("input", () => {
+      let bnb = parseFloat(bnbInput.value);
+
+      if (isNaN(bnb) || bnb <= 0) {
+        pbnInput.value = "";
+        return;
+      }
+
+      if (bnb > MAX_BNB) {
+        bnb = MAX_BNB;
+        bnbInput.value = MAX_BNB;
+      }
+
+      const tokens = bnb * RATE;
+      pbnInput.value = tokens.toLocaleString();
+    });
+
+    // Fake connect wallet (UI only for now)
+    connectBtn.addEventListener("click", () => {
+      if (connectBtn.innerText === "Connect Wallet") {
+        connectBtn.innerText = "Wallet Connected";
+        connectBtn.style.background = "linear-gradient(135deg, #22c55e, #16a34a)";
+      }
+    });
+  </script>
 </body>
 </html>
