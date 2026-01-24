@@ -1,46 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>PlayBNB (PBNB)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <title>PlayBNB Presale</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0b0f1a, #12182b);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .connect-btn {
+      background: linear-gradient(90deg, #f5c15b, #ffdd88);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      opacity: 0.7;
+      font-size: 18px;
+    }
+
+    .presale-box {
+      max-width: 420px;
+      margin: 60px auto;
+      background: #161c33;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .presale-box h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .row {
+      margin-bottom: 14px;
+    }
+
+    .row label {
+      display: block;
+      font-size: 13px;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .row input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #0f1325;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .info {
+      font-size: 13px;
+      opacity: 0.7;
+      margin-top: 8px;
+    }
+
+    .buy-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: linear-gradient(90deg, #f5c15b, #ffdd88);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
 
-  <h1>PlayBNB (PBNB)</h1>
-  <p>Fair Launch Meme Token on BNB Chain</p>
+  <header>
+    <div class="logo">PlayBNB</div>
+    <button class="connect-btn">Connect Wallet</button>
+  </header>
 
-  <h2>About PlayBNB</h2>
-  <p>
-    PlayBNB is a community-driven meme token built on BNB Chain.
-    Fixed supply, no minting, no admin control, and full transparency.
-  </p>
+  <section class="hero fade-in">
+    <h1>PlayBNB Presale</h1>
+    <p>Buy PlayBNB (PBNB) with BNB</p>
+  </section>
 
-  <h2>Token Information</h2>
-  <ul>
-    <li>Name: PlayBNB</li>
-    <li>Symbol: PBNB</li>
-    <li>Total Supply: 100,000,000,000 PBNB</li>
-    <li>Network: BNB Smart Chain (BEP-20)</li>
-    <li>Mint: One-time at deployment</li>
-  </ul>
+  <div class="presale-box fade-in">
+    <h2>Presale</h2>
 
-  <h2>Roadmap</h2>
-  <ul>
-    <li>Phase 1: Token Launch & Verification</li>
-    <li>Phase 2: Presale & Community Airdrop</li>
-    <li>Phase 3: Listing & Liquidity</li>
-    <li>Phase 4: Token Burn & Ecosystem Growth</li>
-    <li>Phase 5: Game & Telegram Integration</li>
-  </ul>
+    <div class="row">
+      <label>BNB Amount</label>
+      <input type="number" placeholder="0.0" />
+    </div>
 
-  <h2>Presale</h2>
-  <p>
-    1 BNB = 89,000,000 PBNB<br>
-    Max buy: 1 BNB per wallet
-  </p>
+    <div class="row">
+      <label>You Receive (PBNB)</label>
+      <input type="number" placeholder="0.0" disabled />
+    </div>
 
-  <button disabled>Connect Wallet (Coming Soon)</button>
+    <div class="info">1 BNB = 89,000,000 PBNB</div>
+    <div class="info">Max Buy: 1 BNB per wallet</div>
+
+    <button class="buy-btn">Buy PBNB</button>
+  </div>
 
 </body>
 </html>
