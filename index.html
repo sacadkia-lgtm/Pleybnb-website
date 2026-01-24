@@ -1,244 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <title>PlayBNB Presale</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Reown SDK -->
+  <meta charset="UTF-8">
+  <title>Wallet Test</title>
   <script src="https://cdn.reown.com/appkit/v1/appkit.umd.js"></script>
-
-  <!-- Ethers -->
-  <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.umd.min.js"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #0f1b3d, #020617);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-    }
-
-    .card {
-      width: 420px;
-      max-width: 92%;
-      background: linear-gradient(180deg, #0b1533, #060d22);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.6);
-      text-align: center;
-    }
-
-    .title {
-      font-size: 26px;
-      font-weight: bold;
-      color: #ffb703;
-      margin-bottom: 6px;
-    }
-
-    .rate {
-      font-size: 15px;
-      opacity: 0.9;
-      margin-bottom: 18px;
-    }
-
-    .field {
-      background: #0e1a3a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .field input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-size: 18px;
-    }
-
-    .field span {
-      font-weight: bold;
-      opacity: 0.8;
-      margin-left: 10px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      font-size: 17px;
-      font-weight: bold;
-      margin-top: 10px;
-      transition: 0.2s ease;
-    }
-
-    .btn-connect {
-      background: linear-gradient(90deg, #ff9f1c, #ffbf69);
-      color: #000;
-    }
-
-    .btn-buy {
-      background: linear-gradient(90deg, #22c55e, #4ade80);
-      color: #000;
-      display: none;
-    }
-
-    .btn:hover {
-      transform: scale(1.03);
-    }
-
-    .status {
-      margin-top: 12px;
-      font-size: 14px;
-      opacity: 0.85;
-      min-height: 18px;
-    }
-
-    .wallet {
-      margin-top: 8px;
-      font-size: 14px;
-      opacity: 0.8;
-      word-break: break-all;
-    }
-
-    .footer {
-      margin-top: 10px;
-      font-size: 13px;
-      opacity: 0.6;
-    }
-  </style>
 </head>
-<body>
+<body style="background:#000;color:#fff;padding:40px">
 
-  <div class="card">
-    <div class="title">PlayBNB Presale</div>
-    <div class="rate">1 BNB = 89,000,000 PBNB</div>
-
-    <div class="field">
-      <input type="number" id="bnbInput" placeholder="Enter BNB amount" min="0" step="0.001" />
-      <span>BNB</span>
-    </div>
-
-    <div class="field">
-      <input type="text" id="pnbbOutput" placeholder="You receive" readonly />
-      <span>PBNB</span>
-    </div>
-
-    <button class="btn btn-connect" id="connectBtn">Connect Wallet</button>
-    <button class="btn btn-buy" id="buyBtn">Buy PBNB</button>
-
-    <div class="wallet" id="walletAddress"></div>
-    <div class="status" id="statusText"></div>
-
-    <div class="footer">Max buy: 1 BNB per wallet</div>
-  </div>
+<button id="btn">Connect Wallet</button>
+<p id="log"></p>
 
 <script>
-  const RATE = 89000000;
-  const MAX_BNB = 1;
+const log = document.getElementById("log");
 
-  const bnbInput = document.getElementById("bnbInput");
-  const pnbbOutput = document.getElementById("pnbbOutput");
-  const connectBtn = document.getElementById("connectBtn");
-  const buyBtn = document.getElementById("buyBtn");
-  const statusText = document.getElementById("statusText");
-  const walletAddressDiv = document.getElementById("walletAddress");
-
-  let provider;
-  let signer;
-  let userAddress;
-
-  bnbInput.addEventListener("input", () => {
-    let value = parseFloat(bnbInput.value) || 0;
-    if (value > MAX_BNB) {
-      value = MAX_BNB;
-      bnbInput.value = MAX_BNB;
-    }
-    const result = value * RATE;
-    pnbbOutput.value = result.toLocaleString("en-US");
-  });
-
+try {
   const appkit = new window.AppKit.AppKit({
     projectId: "6cd5390b37ec4a0485fe6d83a9c38ac1",
     secretKey: "aac873f7-7efa-4698-b621-9266b53ff3eb",
     chains: ["bsc"],
-    wallets: [
-      "metaMask",
-      "trust",
-      "coinbase",
-      "rainbow",
-      "walletConnect"
-    ],
+    wallets: ["metaMask","trust","coinbase","walletConnect"],
     metadata: {
       name: "PlayBNB Presale",
-      description: "Official PlayBNB Presale",
+      description: "Test",
       url: window.location.origin,
       icons: []
     }
   });
 
-  connectBtn.onclick = async () => {
+  document.getElementById("btn").onclick = async () => {
     try {
-      statusText.innerText = "Opening wallet selector...";
-      const connection = await appkit.connect();
-      provider = new ethers.BrowserProvider(connection.provider);
-      signer = await provider.getSigner();
-      userAddress = await signer.getAddress();
-
-      walletAddressDiv.innerText = "Connected: " + userAddress;
-      statusText.innerText = "Wallet connected successfully.";
-      connectBtn.style.display = "none";
-      buyBtn.style.display = "block";
-    } catch (err) {
-      console.error(err);
-      statusText.innerText = "Wallet connection failed.";
+      log.innerText = "Opening wallet selector...";
+      const conn = await appkit.connect();
+      log.innerText = "Connected!";
+      console.log(conn);
+    } catch(e) {
+      console.error(e);
+      log.innerText = "Error: " + e.message;
     }
   };
 
-  buyBtn.onclick = async () => {
-    try {
-      const bnbAmount = parseFloat(bnbInput.value);
-      if (!bnbAmount || bnbAmount <= 0) {
-        statusText.innerText = "Enter a valid BNB amount.";
-        return;
-      }
-
-      if (bnbAmount > MAX_BNB) {
-        statusText.innerText = "Max buy is 1 BNB.";
-        return;
-      }
-
-      statusText.innerText = "Sending transaction...";
-
-      const tx = await signer.sendTransaction({
-        to: "YOUR_PRESALE_WALLET_ADDRESS",
-        value: ethers.parseEther(bnbAmount.toString())
-      });
-
-      statusText.innerText = "Transaction sent. Waiting for confirmation...";
-      await tx.wait();
-
-      statusText.innerText = "Purchase successful!";
-    } catch (err) {
-      console.error(err);
-      statusText.innerText = "Transaction failed.";
-    }
-  };
+} catch(e) {
+  console.error("Init error:", e);
+  log.innerText = "Init error: " + e.message;
+}
 </script>
 
 </body>
