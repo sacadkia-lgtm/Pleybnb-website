@@ -1,48 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Wallet Test</title>
-  <script src="https://cdn.reown.com/appkit/v1/appkit.umd.js"></script>
-</head>
-<body style="background:#000;color:#fff;padding:40px">
+  <title>PlayBNB Presale</title>
 
-<button id="btn">Connect Wallet</button>
-<p id="log"></p>
+  <!-- Reown AppKit (correct global) -->
+  <script src="https://cdn.reown.com/appkit/v1/appkit.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg,#0a0f2c,#1b2a6d);
+      font-family: Arial, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      color:white;
+    }
+
+    .card {
+      background:#121a45;
+      padding:30px;
+      border-radius:16px;
+      width:360px;
+      text-align:center;
+      box-shadow:0 0 30px rgba(0,0,0,.4);
+    }
+
+    h2 { color:#ffcc00; margin-bottom:6px; }
+    p { opacity:.8; margin-bottom:20px; }
+
+    input {
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      margin-bottom:10px;
+      font-size:16px;
+      text-align:center;
+    }
+
+    button {
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(90deg,#ffb300,#ffd54f);
+      font-size:18px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    #status {
+      margin-top:12px;
+      font-size:14px;
+      opacity:.8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>PlayBNB Presale</h2>
+  <p>1 BNB = 89,000,000 PBNB</p>
+
+  <input id="bnb" type="number" step="0.01" value="1">
+  <input id="pbn" type="text" readonly>
+
+  <button id="connectBtn">Connect Wallet</button>
+  <button id="buyBtn" disabled>Buy PBNB</button>
+
+  <div id="status"></div>
+</div>
 
 <script>
-const log = document.getElementById("log");
+const APP_ID = "aac873f7-7efa-4698-b621-9266b53ff3eb";
+const SECRET = "6cd5390b37ec4a0485fe6d83a9c38ac1";
+
+const RATE = 89000000;
+const status = document.getElementById("status");
+const bnbInput = document.getElementById("bnb");
+const pbnInput = document.getElementById("pbn");
+const connectBtn = document.getElementById("connectBtn");
+const buyBtn = document.getElementById("buyBtn");
+
+pbnInput.value = RATE;
+
+bnbInput.oninput = () => {
+  pbnInput.value = (bnbInput.value * RATE).toLocaleString();
+};
+
+let appkit;
+let wallet;
 
 try {
-  const appkit = new window.AppKit.AppKit({
-    projectId: "6cd5390b37ec4a0485fe6d83a9c38ac1",
-    secretKey: "aac873f7-7efa-4698-b621-9266b53ff3eb",
+  appkit = new window.AppKit({
+    projectId: APP_ID,
+    secretKey: SECRET,
     chains: ["bsc"],
     wallets: ["metaMask","trust","coinbase","walletConnect"],
     metadata: {
       name: "PlayBNB Presale",
-      description: "Test",
+      description: "Presale dApp",
       url: window.location.origin,
       icons: []
     }
   });
 
-  document.getElementById("btn").onclick = async () => {
-    try {
-      log.innerText = "Opening wallet selector...";
-      const conn = await appkit.connect();
-      log.innerText = "Connected!";
-      console.log(conn);
-    } catch(e) {
-      console.error(e);
-      log.innerText = "Error: " + e.message;
-    }
-  };
+  status.innerText = "AppKit loaded.";
 
-} catch(e) {
-  console.error("Init error:", e);
-  log.innerText = "Init error: " + e.message;
+} catch (e) {
+  console.error(e);
+  status.innerText = "Init error: " + e.message;
 }
+
+connectBtn.onclick = async () => {
+  try {
+    status.innerText = "Opening wallet selector...";
+    wallet = await appkit.connect();
+    status.innerText = "Wallet connected: " + wallet.address;
+    buyBtn.disabled = false;
+  } catch (e) {
+    console.error(e);
+    status.innerText = "Connect error: " + e.message;
+  }
+};
+
+buyBtn.onclick = async () => {
+  if (!wallet) return alert("Connect wallet first");
+
+  try {
+    status.innerText = "Sending BNB...";
+    const tx = await wallet.sendTransaction({
+      to: "YOUR_RECEIVER_WALLET",
+      value: appkit.utils.parseEther(bnbInput.value)
+    });
+
+    status.innerText = "Transaction sent: " + tx.hash;
+  } catch (e) {
+    console.error(e);
+    status.innerText = "Buy error: " + e.message;
+  }
+};
 </script>
 
 </body>
