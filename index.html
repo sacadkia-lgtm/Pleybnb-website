@@ -5,161 +5,215 @@
   <title>PlayBNB Presale</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <script src="https://unpkg.com/web3@1.10.0/dist/web3.min.js"></script>
-  <script src="https://unpkg.com/@walletconnect/web3-provider@1.8.0/dist/umd/index.min.js"></script>
+  <!-- WalletConnect v2 -->
+  <script src="https://unpkg.com/@walletconnect/web3-provider@2.0.0/dist/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
 
   <style>
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #0b0f1a, #141b2d);
-      color: white;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    h1 {
-      font-size: 34px;
-      margin-bottom: 10px;
-    }
-
-    p {
-      opacity: 0.9;
-      margin-bottom: 30px;
+      font-family: Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .card {
-      max-width: 420px;
-      margin: auto;
-      background: rgba(255,255,255,0.05);
-      padding: 30px;
-      border-radius: 18px;
-      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+      width: 360px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(255, 165, 0, 0.15);
+      text-align: center;
     }
 
-    input {
-      width: 100%;
-      padding: 14px;
-      font-size: 18px;
-      border-radius: 10px;
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    .rate {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+
+    .field {
+      margin-top: 16px;
+      background: #020617;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .field input {
+      background: none;
       border: none;
-      margin-bottom: 15px;
       outline: none;
+      color: #fff;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .field span {
+      margin-left: 8px;
+      font-size: 14px;
+      color: #f59e0b;
     }
 
     .btn {
+      margin-top: 18px;
       width: 100%;
-      padding: 16px;
-      font-size: 18px;
-      border-radius: 12px;
       border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
       cursor: pointer;
-      background: linear-gradient(135deg, #ff8a00, #ffb347);
-      color: black;
-      font-weight: bold;
-      margin-top: 10px;
+      background: linear-gradient(135deg, #f59e0b, #fb923c);
+      color: #000;
       transition: 0.2s;
     }
 
     .btn:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 15px rgba(255,165,0,0.6);
-    }
-
-    .small {
-      font-size: 14px;
-      opacity: 0.8;
-      margin-top: 15px;
+      opacity: 0.9;
+      transform: scale(1.01);
     }
 
     .status {
-      margin-top: 15px;
-      min-height: 20px;
-      font-size: 15px;
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 18px;
+      color: #fbbf24;
+    }
+
+    .small {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #cbd5f5;
+      opacity: 0.85;
     }
   </style>
 </head>
 <body>
 
-  <h1>PlayBNB Presale</h1>
-  <p>1 BNB = 89,000,000 PBNB</p>
-
   <div class="card">
-    <button class="btn" onclick="connectWallet()">Connect Wallet</button>
+    <h1>PlayBNB Presale</h1>
+    <div class="rate">1 BNB = 89,000,000 PBNB</div>
 
-    <div id="wallet" class="small"></div>
+    <div class="field">
+      <input id="bnbAmount" type="number" min="0" step="0.001" placeholder="0.0" />
+      <span>BNB</span>
+    </div>
 
-    <input id="bnbAmount" type="number" placeholder="Enter BNB amount (max 1)" min="0.01" max="1" step="0.01"/>
+    <div class="field">
+      <input id="pnbAmount" type="text" readonly placeholder="0" />
+      <span>PBNB</span>
+    </div>
 
-    <button class="btn" onclick="buyTokens()">Buy PBNB</button>
+    <button class="btn" id="connectBtn">Connect Wallet</button>
+    <button class="btn" id="buyBtn" style="display:none;">Buy PBNB</button>
 
     <div class="status" id="status"></div>
+
+    <div class="small">
+      Max buy: 1 BNB per wallet
+    </div>
   </div>
 
 <script>
+  const RATE = 89000000;
+  const PROJECT_ID = "6cd5390b37ec4a0485fe6d83a9c38ac1";
+
   let web3;
   let provider;
   let userAccount;
 
-  const PRESALE_WALLET = "0x9a679bd9016c7cddbb10bfdc8260e825f3acb230"; // your presale wallet
+  const bnbInput = document.getElementById("bnbAmount");
+  const pnbInput = document.getElementById("pnbAmount");
+  const connectBtn = document.getElementById("connectBtn");
+  const buyBtn = document.getElementById("buyBtn");
+  const statusEl = document.getElementById("status");
+
+  bnbInput.addEventListener("input", () => {
+    const val = parseFloat(bnbInput.value || 0);
+    if (val > 1) {
+      statusEl.textContent = "Max buy is 1 BNB.";
+      bnbInput.value = 1;
+      pnbInput.value = RATE.toLocaleString();
+      return;
+    }
+    pnbInput.value = Math.floor(val * RATE).toLocaleString();
+  });
 
   async function connectWallet() {
-    try {
-      if (window.ethereum) {
-        provider = window.ethereum;
-        await provider.request({ method: "eth_requestAccounts" });
-      } else {
-        provider = new WalletConnectProvider.default({
-          rpc: {
-            56: "https://bsc-dataseed.binance.org/"
-          }
-        });
-        await provider.enable();
-      }
+    statusEl.textContent = "Opening wallet selector...";
 
+    provider = new WalletConnectProvider.default({
+      projectId: PROJECT_ID,
+      chains: [56],
+      rpcMap: {
+        56: "https://bsc-dataseed.binance.org/"
+      },
+      showQrModal: true
+    });
+
+    try {
+      await provider.enable();
       web3 = new Web3(provider);
       const accounts = await web3.eth.getAccounts();
       userAccount = accounts[0];
 
-      document.getElementById("wallet").innerText =
-        "Connected: " + userAccount.slice(0,6) + "..." + userAccount.slice(-4);
+      connectBtn.style.display = "none";
+      buyBtn.style.display = "block";
+      statusEl.textContent = "Connected: " + userAccount.slice(0,6) + "..." + userAccount.slice(-4);
 
-      document.getElementById("status").innerText = "Wallet connected.";
-    } catch (e) {
-      document.getElementById("status").innerText = "Wallet connection failed.";
-      console.error(e);
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = "Wallet connection failed.";
     }
   }
 
   async function buyTokens() {
-    if (!userAccount) {
-      alert("Please connect wallet first.");
+    const amount = parseFloat(bnbInput.value);
+    if (!amount || amount <= 0) {
+      statusEl.textContent = "Enter BNB amount.";
       return;
     }
 
-    let amount = document.getElementById("bnbAmount").value;
-    if (!amount || amount <= 0 || amount > 1) {
-      alert("Enter a valid BNB amount (max 1).");
+    if (amount > 1) {
+      statusEl.textContent = "Max buy is 1 BNB.";
       return;
     }
 
-    const valueWei = web3.utils.toWei(amount.toString(), "ether");
+    statusEl.textContent = "Preparing transaction...";
 
     try {
-      document.getElementById("status").innerText = "Waiting for transaction confirmation...";
-
-      await web3.eth.sendTransaction({
+      const tx = {
         from: userAccount,
-        to: PRESALE_WALLET,
-        value: valueWei
-      });
+        to: "0xYOUR_PRESALE_WALLET_ADDRESS",
+        value: web3.utils.toWei(amount.toString(), "ether")
+      };
 
-      document.getElementById("status").innerText = "Transaction sent successfully!";
-    } catch (e) {
-      document.getElementById("status").innerText = "Transaction failed.";
-      console.error(e);
+      await web3.eth.sendTransaction(tx);
+      statusEl.textContent = "Transaction sent successfully!";
+
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = "Transaction failed.";
     }
   }
+
+  connectBtn.addEventListener("click", connectWallet);
+  buyBtn.addEventListener("click", buyTokens);
 </script>
 
 </body>
