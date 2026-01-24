@@ -5,222 +5,118 @@
   <title>PlayBNB Presale</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <!-- Ethers -->
   <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
-
-  <!-- WalletConnect -->
+  <script src="https://cdn.jsdelivr.net/npm/web3modal@1.9.12/dist/index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3-provider@1.8.0/dist/umd/index.min.js"></script>
 
-  <!-- Web3Modal -->
-  <script src="https://cdn.jsdelivr.net/npm/web3modal@1.9.12/dist/index.js"></script>
-
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: radial-gradient(circle at top, #2b1c00, #0b0700);
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .card {
-      background: #151515;
-      border-radius: 20px;
-      padding: 25px;
-      width: 360px;
-      box-shadow: 0 0 40px rgba(255, 140, 0, 0.3);
-    }
-
-    h1 {
-      text-align: center;
-      color: #ff9f1a;
-      margin-bottom: 5px;
-    }
-
-    .subtitle {
-      text-align: center;
-      font-size: 14px;
-      color: #ccc;
-      margin-bottom: 20px;
-    }
-
-    .field {
-      background: #1f1f1f;
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 15px;
-    }
-
-    .field label {
-      font-size: 12px;
-      color: #aaa;
-    }
-
-    .field input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-size: 18px;
-      margin-top: 5px;
-    }
-
-    .swap {
-      text-align: center;
-      font-size: 20px;
-      margin: 10px 0;
-      color: #ff9f1a;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-      background: linear-gradient(90deg, #ff9f1a, #ff6a00);
-      color: #000;
-      margin-top: 10px;
-    }
-
-    .btn:disabled {
-      background: #555;
-      color: #aaa;
-      cursor: not-allowed;
-    }
-
-    .info {
-      text-align: center;
-      font-size: 13px;
-      margin-top: 10px;
-      color: #ffb84d;
-    }
-
-    .address {
-      text-align: center;
-      font-size: 12px;
-      color: #aaa;
-      margin-top: 5px;
-      word-break: break-all;
-    }
+    body { margin:0;font-family:Arial;background:#0b0700;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;}
+    .card { background:#151515;border-radius:20px;padding:25px;width:360px;box-shadow:0 0 40px rgba(255,140,0,.3);}
+    h1 { text-align:center;color:#ff9f1a;}
+    .subtitle{text-align:center;color:#ccc;margin-bottom:20px;}
+    .field{background:#1f1f1f;border-radius:12px;padding:10px;margin-bottom:15px;}
+    .field label{font-size:12px;color:#aaa;}
+    .field input{width:100%;background:transparent;border:none;color:#fff;font-size:18px;margin-top:5px;}
+    .swap{text-align:center;font-size:20px;margin:10px 0;color:#ff9f1a;}
+    .btn{width:100%;padding:14px;border-radius:14px;border:none;font-size:16px;font-weight:bold;background:linear-gradient(90deg,#ff9f1a,#ff6a00);color:#000;margin-top:10px;}
+    .btn:disabled{background:#555;color:#aaa;}
+    .info{text-align:center;font-size:13px;margin-top:10px;color:#ffb84d;}
+    .address{text-align:center;font-size:12px;color:#aaa;margin-top:5px;word-break:break-all;}
   </style>
 </head>
+
 <body>
+<div class="card">
+  <h1>PlayBNB Presale</h1>
+  <div class="subtitle">Fair Launch on BNB Smart Chain</div>
 
-  <div class="card">
-    <h1>PlayBNB Presale</h1>
-    <div class="subtitle">Fair Launch on BNB Smart Chain</div>
-
-    <div class="field">
-      <label>You send (BNB)</label>
-      <input type="number" id="bnbAmount" placeholder="0.0" min="0" max="1" step="0.01"/>
-    </div>
-
-    <div class="swap">⇅</div>
-
-    <div class="field">
-      <label>You receive (PBNB)</label>
-      <input type="text" id="pnbAmount" placeholder="0" disabled/>
-    </div>
-
-    <button class="btn" id="connectBtn">Connect Wallet</button>
-    <button class="btn" id="buyBtn" disabled>Buy PBNB</button>
-
-    <div class="info">
-      1 BNB = 89,000,000 PBNB<br/>
-      Max Buy: 1 BNB per wallet
-    </div>
-
-    <div class="address" id="walletAddress"></div>
+  <div class="field">
+    <label>You send (BNB)</label>
+    <input type="number" id="bnbAmount" placeholder="0.0" min="0" max="1" step="0.01"/>
   </div>
 
+  <div class="swap">⇅</div>
+
+  <div class="field">
+    <label>You receive (PBNB)</label>
+    <input type="text" id="pnbAmount" disabled/>
+  </div>
+
+  <button class="btn" id="connectBtn">Connect Wallet</button>
+  <button class="btn" id="buyBtn" disabled>Buy PBNB</button>
+
+  <div class="info">
+    1 BNB = 89,000,000 PBNB<br/>Max Buy: 1 BNB
+  </div>
+
+  <div class="address" id="walletAddress"></div>
+</div>
+
 <script>
-  const PRESALE_ADDRESS = "0xPASTE_PRESALE_WALLET_HERE"; // آدرس کیف پول پرسل
-  const RATE = 89000000;
-  const MAX_BNB = 1;
+const PRESALE_ADDRESS = "0xPASTE_PRESALE_WALLET_HERE";
+const RATE = 89000000;
+const MAX_BNB = 1;
 
-  let provider;
-  let signer;
-  let web3Modal;
-  let userAddress;
+let provider, signer, userAddress;
+const connectBtn = document.getElementById("connectBtn");
+const buyBtn = document.getElementById("buyBtn");
+const bnbInput = document.getElementById("bnbAmount");
+const pnbInput = document.getElementById("pnbAmount");
+const walletLabel = document.getElementById("walletAddress");
 
-  const connectBtn = document.getElementById("connectBtn");
-  const buyBtn = document.getElementById("buyBtn");
-  const bnbInput = document.getElementById("bnbAmount");
-  const pnbInput = document.getElementById("pnbAmount");
-  const walletLabel = document.getElementById("walletAddress");
-
-  const providerOptions = {
-    walletconnect: {
-      package: window.WalletConnectProvider.default,
-      options: {
-        rpc: {
-          56: "https://bsc-dataseed.binance.org/"
-        },
-        chainId: 56
-      }
-    }
-  };
-
-  web3Modal = new window.Web3Modal.default({
-    cacheProvider: false,
-    providerOptions
-  });
-
-  async function switchToBSC() {
-    const chainId = "0x38";
-    try {
-      await window.ethereum.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId }]
-      });
-    } catch (e) {
-      await window.ethereum.request({
-        method: "wallet_addEthereumChain",
-        params: [{
-          chainId: "0x38",
-          chainName: "BNB Smart Chain",
-          nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
-          rpcUrls: ["https://bsc-dataseed.binance.org/"],
-          blockExplorerUrls: ["https://bscscan.com"]
-        }]
-      });
+const providerOptions = {
+  walletconnect: {
+    package: window.WalletConnectProvider.default,
+    options: {
+      rpc: { 56: "https://bsc-dataseed.binance.org/" },
+      chainId: 56
     }
   }
+};
 
-  connectBtn.onclick = async () => {
-    const instance = await web3Modal.connect();
-    provider = new ethers.providers.Web3Provider(instance);
-    signer = provider.getSigner();
+const web3Modal = new window.Web3Modal.default({
+  cacheProvider: false,
+  providerOptions
+});
 
-    if (window.ethereum) {
-      await switchToBSC();
+async function connectWallet() {
+  try {
+    let instance;
+
+    // موبایل + کیف پول داخلی
+    if (window.ethereum && window.ethereum.isMetaMask || window.ethereum?.isTrust) {
+      provider = new ethers.providers.Web3Provider(window.ethereum);
+      await provider.send("eth_requestAccounts", []);
+    } else {
+      instance = await web3Modal.connect();
+      provider = new ethers.providers.Web3Provider(instance);
     }
 
+    await provider.send("wallet_switchEthereumChain", [{ chainId: "0x38" }]);
+    signer = provider.getSigner();
     userAddress = await signer.getAddress();
-    walletLabel.innerText = "Connected: " + userAddress.slice(0,6) + "..." + userAddress.slice(-4);
 
+    walletLabel.innerText = "Connected: " + userAddress.slice(0,6) + "..." + userAddress.slice(-4);
     connectBtn.innerText = "Wallet Connected";
     connectBtn.disabled = true;
     buyBtn.disabled = false;
-  };
 
-  bnbInput.oninput = () => {
-    let val = parseFloat(bnbInput.value || 0);
-    if (val > MAX_BNB) {
-      val = MAX_BNB;
-      bnbInput.value = MAX_BNB;
-    }
-    pnbInput.value = (val * RATE).toLocaleString();
-  };
+  } catch (e) {
+    alert("Wallet connection failed");
+    console.error(e);
+  }
+}
 
-  buyBtn.onclick = async () => {
+connectBtn.onclick = connectWallet;
+
+bnbInput.oninput = () => {
+  let val = parseFloat(bnbInput.value || 0);
+  if (val > MAX_BNB) { val = MAX_BNB; bnbInput.value = MAX_BNB; }
+  pnbInput.value = (val * RATE).toLocaleString();
+};
+
+buyBtn.onclick = async () => {
+  try {
     const bnbAmount = parseFloat(bnbInput.value);
     if (!bnbAmount || bnbAmount <= 0) return alert("Enter BNB amount");
     if (bnbAmount > MAX_BNB) return alert("Max 1 BNB allowed");
@@ -231,8 +127,11 @@
     });
 
     alert("Transaction sent: " + tx.hash);
-  };
+  } catch (e) {
+    alert("Transaction failed");
+    console.error(e);
+  }
+};
 </script>
-
 </body>
 </html>
